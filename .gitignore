@@ -1,0 +1,8 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/TIHTN_Earley_planning/v17
+/implementation/EarleyPlanner/.vs/EarleyPlanner
+/implementation/EarleyPlanner/obj/Debug/net7.0
+/implementation/EarleyPlanner/obj
