@@ -1524,7 +1524,7 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
             Debug.Assert(CurrentPlan.Count == originalPlanCount - count);
         }
 
-        protected virtual bool RulePreconditionsSatisfied(Subplan subplan, RuleInstance ruleInstance, 
+        protected virtual bool RulePreconditionsSatisfied(Subplan subplan, RuleInstance ruleInstance,
             int timelineIndex,
             List<Subplan> groundedSubtasks, out List<Term> unsatisfiedPosPreconditions,
             out List<Term> unsatisfiedNegPreconditions, out List<Subplan> newActionsToInsert,
@@ -1534,6 +1534,8 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
             unsatisfiedNegPreconditions = new();
             newActionsToInsert = new();
             correspondingActions = new();
+
+            var lastSlotConditions = GetLastSlotConditions(CurrentTimeline.Count - subplan.Timeline.Count);
 
             bool result = true;
             foreach (var posPrecondTuple in ruleInstance.PosPreConditions)
@@ -1545,7 +1547,7 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
                 }
                 var posPrecond = posPrecondTuple.Item2;
 
-                if (!subplan.Timeline[0].PosPreConditions.Contains(posPrecond))
+                if (!lastSlotConditions.Contains(posPrecond))
                 {
                     unsatisfiedPosPreconditions.Add(posPrecond);
                     result = false;
@@ -1561,7 +1563,7 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
                 }
                 var negPrecond = negPrecondTuple.Item2;
 
-                if (subplan.Timeline[0].PosPreConditions.Contains(negPrecond))
+                if (lastSlotConditions.Contains(negPrecond))
                 {
                     unsatisfiedNegPreconditions.Add(negPrecond);
                     result = false;
