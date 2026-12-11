@@ -560,6 +560,15 @@ namespace PlanRecognitionExtension
             }
         }
 
+        internal override int ComputeNumberOfFlaws(Subplan subplan)
+        {
+            if (TASK_INSERTION_MODE == TaskInsertionMode.InsertAllAtOnce && CurrentPlan != null)
+            {
+                return CurrentPlan.Count;
+            }
+            return base.ComputeNumberOfFlaws(subplan);
+        }
+
         private bool IsCurrentPlanApplicableInInitialState()
         {
             if (CurrentPlan.Count == 0)
