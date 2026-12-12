@@ -1090,7 +1090,11 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
                     }
                 }
 
-                GroundVarsFromConstantEquality(allVars);
+                if (!GroundVarsFromConstantEquality(allVars))
+                {
+                    yield break;
+                }
+
                 foreach (var grounding in GroundUngroundedVariables(allVars, Rule.AllVarsTypes))
                 {
                     Subplan mainTask = GroundMainTask(allVars);
@@ -1100,16 +1104,23 @@ Slot lastSlot, double lastEndIndex, CancellationToken cancellationToken)
 
             }
 
-            private void GroundVarsFromConstantEquality(List<string> allVars)
+            private bool GroundVarsFromConstantEquality(List<string> allVars)
             {
                 for (int i = 0; i < Rule.AllVars.Count; i++)
                 {
                     string var = Rule.AllVars[i];
                     if (!var.StartsWith("?"))
                     {
+                        if (allVars[i] != null && allVars[i] != "" && allVars[i] != var)
+                        {
+                            return false;
+                        }
+
                         allVars[i] = var;
                     }
                 }
+
+                return true;
             }
 
             internal static IEnumerable<List<string>> GroundUngroundedVariables(List<string> allVars, List<ConstantType> allVarsTypes)
